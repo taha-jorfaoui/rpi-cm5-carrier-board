@@ -54,6 +54,19 @@ Cahier des charges, architecture matérielle et bilan de puissance ; sélection 
 
 ![Vue 3D](images/vue-3d.jpg)
 
+## Difficultés rencontrées et ce que j'ai appris
+
+### Deux difficultés
+
+1. **Alimenter un module d'Edge AI sans surchauffe.** La carte porte le CM5, un SSD NVMe, un modem 4G et deux ports Ethernet : le pic estimé atteint 8,4 A sous 5 V, pour une alimentation dimensionnée à 9 A. Un refroidissement actif a été nécessaire pour maîtriser la température pendant l'inférence du modèle d'IA en local.
+2. **Router des interfaces rapides sur 6 couches.** Quatre paires différentielles à impédance contrôlée (USB 90 Ω, Ethernet 100 Ω, PCIe 85 Ω, RS-485 120 Ω) doivent respecter l'empilage du fabricant (JLC06161H-3313) ; le routage a été validé par un DRC sans erreur.
+
+### Trois apprentissages
+
+1. **Le bilan de puissance se fait avant le schéma.** Additionner la consommation de chaque bloc donne le courant maximal, qui dicte le choix du convertisseur et du refroidissement.
+2. **L'empilage du fabricant fixe les largeurs de pistes.** Les impédances USB, Ethernet et PCIe se calculent à partir de l'empilage choisi, donc ce choix se fait avant le routage.
+3. **Un prototype se teste interface par interface.** Modèle d'IA (performances, puissance, chaleur), vitesses des ports, connexion 4G : tester chaque fonction séparément a conduit à un taux de validation de 80 % sur le prototype.
+
 ## Remarque
 
 Projet réalisé pour une entreprise : seuls des extraits sont présentés ici. Les fichiers de conception (projet EasyEDA, fichiers de fabrication) ne sont pas publiés.
